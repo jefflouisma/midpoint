@@ -1,0 +1,17 @@
+# CODEOWNERS
+# Format: path  @github-team-or-user
+
+# Infra changes require infra team review
+/infra/  @infra-team @security-team
+
+# Kubernetes manifests and Helm charts
+/k8s/  @platform-team @security-team
+
+# CI workflows
+/.github/  @platform-team @security-team
+
+# Policies
+/policies/  @security-team
+
+# Runbooks
+/runbooks/  @platform-team

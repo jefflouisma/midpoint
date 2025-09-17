@@ -1,0 +1,17 @@
+name: deploy
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'k8s/**'
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    name: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Helm deploy placeholder
+        run: echo "Simulated deploy via Helm"

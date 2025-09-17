@@ -5,7 +5,8 @@ on:
     types: [opened, synchronize, edited, reopened, ready_for_review]
 
 jobs:
-  verify-dco:
+  dco:
+    name: dco
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

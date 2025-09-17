@@ -1,0 +1,12 @@
+name: cutover
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  cutover:
+    name: cutover
+    runs-on: ubuntu-latest
+    steps:
+      - name: Blue/Green cutover placeholder
+        run: echo "Simulating cutover using prod values files"

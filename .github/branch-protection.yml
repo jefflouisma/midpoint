@@ -1,0 +1,20 @@
+# Reference config for branch protections. Apply using scripts/setup-branch-protection.sh (requires gh CLI).
+# Update contexts below to match your workflow names/jobs as they appear in branch protection UI.
+protected_branches:
+  - name: main
+    required_approvals: 1
+    require_code_owner_reviews: true
+    required_status_checks:
+      - commitlint
+      - dco
+      - terraform
+      - build
+  - name: prod
+    required_approvals: 2
+    require_code_owner_reviews: true
+    required_status_checks:
+      - commitlint
+      - dco
+      - terraform
+      - build
+# Note: For manual approval of prod deploys, configure the 'prod' GitHub Environment with required reviewers.

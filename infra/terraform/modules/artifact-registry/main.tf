@@ -1,0 +1,1 @@
+module "artifact_registry" {}

@@ -1,0 +1,4 @@
+apiVersion: v2
+name: midpoint
+description: Midpoint application
+version: 0.1.0

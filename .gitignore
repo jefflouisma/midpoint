@@ -1,0 +1,28 @@
+# Node & general
+node_modules/
+.DS_Store
+.env
+*.log
+
+# Terraform
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+crash.log
+override.tf
+override.tf.json
+*.tfvars
+*.tfvars.json
+
+# Helm
+charts/*.tgz
+
+# Python/venv
+.venv/
+__pycache__/
+
+# Misc
+coverage/
+dist/
+build/

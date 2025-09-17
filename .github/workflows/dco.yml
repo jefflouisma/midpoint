@@ -1,0 +1,31 @@
+name: dco
+
+on:
+  pull_request:
+    types: [opened, synchronize, edited, reopened, ready_for_review]
+
+jobs:
+  verify-dco:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify DCO sign-off
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${GITHUB_EVENT_PATH:-}" ]]; then
+            echo "No event path; skipping."; exit 0
+          fi
+          BASE_SHA=$(jq -r .pull_request.base.sha "$GITHUB_EVENT_PATH")
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" == "null" ]]; then
+            echo "No base SHA found; skipping."; exit 0
+          fi
+          MESSAGES=$(git log --format=%B "$BASE_SHA"..HEAD)
+          if echo "$MESSAGES" | grep -qE '^Signed-off-by: .+ <.+@.+>$'; then
+            echo "All commits include DCO sign-off."
+          else
+            echo "Missing DCO sign-off in one or more commits. Please sign off using: git commit -s" >&2
+            exit 1
+          fi
